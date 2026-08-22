@@ -1,11 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit'
-
-// Placeholder reducer so the store is valid until real slices
-// (auth, library, forum, discordStats) are added in later steps.
-const placeholderReducer = (state = {}, action) => state
+import authReducer from '../features/auth/authSlice.js'
+import libraryReducer from '../features/library/librarySlice.js'
+import forumReducer from '../features/forum/forumSlice.js'
+import discordStatsReducer from '../features/discordStats/discordStatsSlice.js'
+import teamReducer from '../features/team/teamSlice.js'
 
 export const store = configureStore({
   reducer: {
-    placeholder: placeholderReducer,
+    auth: authReducer,
+    library: libraryReducer,
+    forum: forumReducer,
+    discordStats: discordStatsReducer,
+    team: teamReducer,
   },
 })
