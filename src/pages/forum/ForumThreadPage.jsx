@@ -1,6 +1,7 @@
-﻿import { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hooks.js'
+import { selectUserById } from '../../features/users/usersSlice.js'
 import {
   fetchThreadByIdThunk,
   fetchCommentsThunk,
@@ -10,8 +11,11 @@ import {
 } from '../../features/forum/forumThunks.js'
 import { clearCurrentThread } from '../../features/forum/forumSlice.js'
 import CommentForm from '../../features/forum/CommentForm.jsx'
+import CommentItem from '../../features/forum/CommentItem.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
+import { formatDate } from '../../utils/formatDate.js'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function ForumThreadPage() {
   const { id } = useParams()
@@ -22,6 +26,11 @@ function ForumThreadPage() {
     (state) => state.forum,
   )
   const { user, role, isAuthenticated } = useAppSelector((state) => state.auth)
+  const threadAuthor = useAppSelector((state) =>
+    currentThread ? selectUserById(state, currentThread.authorId) : null,
+  )
+
+  useDocumentTitle(currentThread?.title || 'Forum')
 
   useEffect(() => {
     dispatch(fetchThreadByIdThunk(id))
@@ -50,7 +59,7 @@ function ForumThreadPage() {
         <div className="alert alert-error">Error: {error}</div>
       </div>
     )
-  if (!currentThread) return null
+  if (!currentThread || !threadAuthor) return null
 
   const canManageThread = role === 'staff' || user?.id === currentThread.authorId
 
@@ -64,6 +73,17 @@ function ForumThreadPage() {
         <div className="card-body">
           <h1 className="card-title text-2xl">{currentThread.title}</h1>
           <p className="text-base-content/70 mt-2 whitespace-pre-wrap">{currentThread.body}</p>
+
+          <div className="flex items-center gap-2 mt-2 text-sm text-base-content/60">
+            <div className="avatar">
+              <div className="w-6 rounded-full">
+                <img src={threadAuthor.avatarUrl} alt={threadAuthor.displayName} />
+              </div>
+            </div>
+            <span>{threadAuthor.displayName}</span>
+            <span>·</span>
+            <span>{formatDate(currentThread.createdAt)}</span>
+          </div>
 
           {canManageThread && (
             <div className="card-actions mt-4">
@@ -89,19 +109,12 @@ function ForumThreadPage() {
         {comments.map((comment) => {
           const canDeleteComment = role === 'staff' || user?.id === comment.authorId
           return (
-            <div key={comment.id} className="card bg-base-100 shadow-sm">
-              <div className="card-body py-3 flex-row items-start justify-between">
-                <p className="text-sm">{comment.body}</p>
-                {canDeleteComment && (
-                  <button
-                    onClick={() => handleDeleteComment(comment.id)}
-                    className="btn btn-xs btn-ghost text-error shrink-0"
-                  >
-                    Delete
-                  </button>
-                )}
-              </div>
-            </div>
+            <CommentItem
+              key={comment.id}
+              comment={comment}
+              canDelete={canDeleteComment}
+              onDelete={() => handleDeleteComment(comment.id)}
+            />
           )
         })}
       </div>

@@ -2,8 +2,11 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hooks.js'
 import { createThreadThunk } from '../../features/forum/forumThunks.js'
 import ThreadForm from '../../features/forum/ThreadForm.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function ForumNewThreadPage() {
+  useDocumentTitle('New thread')
+
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { user } = useAppSelector((state) => state.auth)

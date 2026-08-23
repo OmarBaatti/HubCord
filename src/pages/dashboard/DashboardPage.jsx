@@ -1,7 +1,10 @@
 ﻿import { Link } from 'react-router-dom'
 import { useAppSelector } from '../../app/hooks.js'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function DashboardPage() {
+  useDocumentTitle('Dashboard')
+
   const { user } = useAppSelector((state) => state.auth)
 
   return (

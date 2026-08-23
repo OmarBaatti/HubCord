@@ -4,11 +4,13 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks.js'
 import { fetchLibraryItemByIdThunk } from '../../features/library/libraryThunks.js'
 import { clearCurrentItem } from '../../features/library/librarySlice.js'
 import Spinner from '../../components/ui/Spinner.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function LibraryDetailPage() {
   const { id } = useParams()
   const dispatch = useAppDispatch()
   const { currentItem, categories, detailStatus, error } = useAppSelector((state) => state.library)
+  useDocumentTitle(currentItem?.title || 'Library')
 
   useEffect(() => {
     dispatch(fetchLibraryItemByIdThunk(id))

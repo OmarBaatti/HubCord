@@ -4,6 +4,7 @@ import libraryReducer from '../features/library/librarySlice.js'
 import forumReducer from '../features/forum/forumSlice.js'
 import discordStatsReducer from '../features/discordStats/discordStatsSlice.js'
 import teamReducer from '../features/team/teamSlice.js'
+import usersReducer from '../features/users/usersSlice.js'
 
 export const store = configureStore({
   reducer: {
@@ -12,5 +13,6 @@ export const store = configureStore({
     forum: forumReducer,
     discordStats: discordStatsReducer,
     team: teamReducer,
+    users: usersReducer,
   },
 })

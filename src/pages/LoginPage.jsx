@@ -2,8 +2,11 @@
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../app/hooks.js'
 import { loginThunk } from '../features/auth/authThunks.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 function LoginPage() {
+  useDocumentTitle('Log in')
+
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [formError, setFormError] = useState('')

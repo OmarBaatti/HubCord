@@ -5,8 +5,11 @@ import { fetchLibraryItemByIdThunk, updateLibraryItemThunk } from '../../feature
 import { clearCurrentItem } from '../../features/library/librarySlice.js'
 import LibraryForm from '../../features/library/LibraryForm.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function DashboardLibraryEditPage() {
+  useDocumentTitle('Edit library item')
+
   const { id } = useParams()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()

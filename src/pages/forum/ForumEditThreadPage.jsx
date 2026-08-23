@@ -5,8 +5,11 @@ import { fetchThreadByIdThunk, updateThreadThunk } from '../../features/forum/fo
 import { clearCurrentThread } from '../../features/forum/forumSlice.js'
 import ThreadForm from '../../features/forum/ThreadForm.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function ForumEditThreadPage() {
+  useDocumentTitle('Edit thread')
+
   const { id } = useParams()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()

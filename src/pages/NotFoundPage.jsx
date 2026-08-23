@@ -1,6 +1,9 @@
 ﻿import { Link } from 'react-router-dom'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 function NotFoundPage() {
+  useDocumentTitle('Not found')
+
   return (
     <div className="hero min-h-[60vh]">
       <div className="hero-content text-center">

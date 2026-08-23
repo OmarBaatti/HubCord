@@ -5,8 +5,11 @@ import { fetchLibraryItemsThunk, deleteLibraryItemThunk } from '../../features/l
 import LibraryCard from '../../features/library/LibraryCard.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function DashboardLibraryListPage() {
+  useDocumentTitle('Manage library')
+
   const dispatch = useAppDispatch()
   const { items, categories, listStatus, error } = useAppSelector((state) => state.library)
 

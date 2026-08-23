@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": "1",
+      "id": 1,
       "username": "staffmember",
       "password": "staff123",
       "role": "staff",
@@ -11,17 +11,17 @@
       "joinedAt": "2023-01-15"
     },
     {
-      "id": "2",
+      "id": 2,
       "username": "regularuser",
       "password": "member123",
       "role": "member",
       "title": null,
       "displayName": "Jordan",
-      "avatarUrl": "https://i.pravatar.cc/150?img=5",
+      "avatarUrl": "https://i.pravatar.cc/150?img=11",
       "joinedAt": "2024-03-02"
     },
     {
-      "id": "3",
+      "id": 3,
       "username": "modstaff",
       "password": "staff123",
       "role": "staff",
@@ -32,22 +32,13 @@
     }
   ],
   "categories": [
-    {
-      "id": "1",
-      "name": "Guides"
-    },
-    {
-      "id": "2",
-      "name": "Tools"
-    },
-    {
-      "id": "3",
-      "name": "Templates"
-    }
+    { "id": 1, "name": "Guides" },
+    { "id": 2, "name": "Tools" },
+    { "id": 3, "name": "Templates" }
   ],
   "libraryItems": [
     {
-      "id": "1",
+      "id": 1,
       "title": "Server Onboarding Guide",
       "description": "How new members should get set up.",
       "resourceUrl": "https://example.com/onboarding",
@@ -56,9 +47,9 @@
       "createdAt": "2024-06-01"
     },
     {
-      "id": "2",
+      "id": 2,
       "title": "Moderation Bot Setup",
-      "description": "Configuring the auto-mod bot. EDITED",
+      "description": "Configuring the auto-mod bot.",
       "resourceUrl": "https://example.com/modbot",
       "categoryId": 2,
       "authorId": 1,
@@ -67,93 +58,21 @@
   ],
   "threads": [
     {
-      "id": "1",
+      "id": 1,
       "title": "Welcome — introduce yourself!",
       "body": "New here? Drop a message below and say hi.",
       "categoryId": 1,
       "authorId": 1,
       "createdAt": "2024-06-15T10:00:00.000Z"
-    },
-    {
-      "title": "egeetetetet",
-      "body": "erheeeeeeeerheerhrhffdredeehrthehter egteteht",
-      "categoryId": 3,
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:20:39.358Z",
-      "id": "svf86-dTKgY"
     }
   ],
   "comments": [
     {
-      "id": "1",
+      "id": 1,
       "threadId": 1,
       "body": "Hey everyone, glad to be here!",
       "authorId": 2,
       "createdAt": "2024-06-16T09:00:00.000Z"
-    },
-    {
-      "threadId": null,
-      "body": "Shut up",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:13:16.472Z",
-      "id": "-Pf9iXTOa-w"
-    },
-    {
-      "threadId": null,
-      "body": "SHUSH",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:13:26.706Z",
-      "id": "P3GpJdGzwsU"
-    },
-    {
-      "threadId": null,
-      "body": "rerdgeer",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:18:22.196Z",
-      "id": "DCKQkXDQ0Lk"
-    },
-    {
-      "threadId": null,
-      "body": "rereregrehr",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:20:42.186Z",
-      "id": "9pL4IQbgjpg"
-    },
-    {
-      "threadId": null,
-      "body": "segrggwrw",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:24:08.614Z",
-      "id": "MvbekAOzSKI"
-    },
-    {
-      "threadId": null,
-      "body": "ssgsg",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:24:12.185Z",
-      "id": "Vk033QAeg2E"
-    },
-    {
-      "threadId": "svf86-dTKgY",
-      "body": "sgferer",
-      "authorId": "1",
-      "createdAt": "2026-08-22T21:32:24.114Z",
-      "id": "XM4IPJUGIJU"
-    },
-    {
-      "threadId": "svf86-dTKgY",
-      "body": "hahahahaha",
-      "authorId": "3",
-      "createdAt": "2026-08-22T21:35:02.381Z",
-      "id": "znySI2B19GY"
-    },
-    {
-      "threadId": "svf86-dTKgY",
-      "body": "sdgrwwr",
-      "authorId": "3",
-      "createdAt": "2026-08-22T21:37:03.097Z",
-      "id": "BXBusR4dL24"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

@@ -1,6 +1,9 @@
 ﻿import { useAppSelector } from '../app/hooks.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 function ProfilePage() {
+  useDocumentTitle('Profile')
+
   const { user, role } = useAppSelector((state) => state.auth)
 
   if (!user) return null

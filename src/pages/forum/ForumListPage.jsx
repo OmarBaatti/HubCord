@@ -10,10 +10,13 @@ import ThreadCard from '../../features/forum/ThreadCard.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
 import Pagination from '../../components/ui/Pagination.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 const PAGE_SIZE = 6
 
 function ForumListPage() {
+  useDocumentTitle('Forum')
+
   const dispatch = useAppDispatch()
   const { threads, totalCount, listStatus, error } = useAppSelector((state) => state.forum)
   const { categories } = useAppSelector((state) => state.library)

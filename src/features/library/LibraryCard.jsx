@@ -6,9 +6,7 @@ function LibraryCard({ item, categoryName, actions }) {
       <div className="card-body">
         <div className="flex items-start justify-between gap-2">
           <h2 className="card-title">{item.title}</h2>
-          {categoryName && (
-            <span className="badge badge-outline shrink-0">{categoryName}</span>
-          )}
+          {categoryName && <span className="badge badge-outline shrink-0">{categoryName}</span>}
         </div>
         <p className="text-base-content/70 line-clamp-2">{item.description}</p>
         <div className="card-actions justify-end mt-2 gap-2">

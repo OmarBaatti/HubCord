@@ -2,8 +2,11 @@
 import { useAppDispatch, useAppSelector } from '../../app/hooks.js'
 import { createLibraryItemThunk } from '../../features/library/libraryThunks.js'
 import LibraryForm from '../../features/library/LibraryForm.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 function DashboardLibraryCreatePage() {
+  useDocumentTitle('New library item')
+
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { user } = useAppSelector((state) => state.auth)

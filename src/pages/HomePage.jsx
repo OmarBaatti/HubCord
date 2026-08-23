@@ -1,8 +1,11 @@
 ﻿import { Link } from 'react-router-dom'
 import DiscordWidget from '../features/discordStats/DiscordWidget.jsx'
 import TeamSection from '../features/team/TeamSection.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 function HomePage() {
+  useDocumentTitle()
+
   return (
     <div>
       <section className="hero bg-base-200 py-16">

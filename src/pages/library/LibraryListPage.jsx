@@ -8,10 +8,13 @@ import LibraryCard from '../../features/library/LibraryCard.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
 import Pagination from '../../components/ui/Pagination.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 
 const PAGE_SIZE = 6
 
 function LibraryListPage() {
+  useDocumentTitle('Library')
+
   const dispatch = useAppDispatch()
   const { items, totalCount, categories, listStatus, error } = useAppSelector(
     (state) => state.library,
